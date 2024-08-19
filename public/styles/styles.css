@@ -1,0 +1,197 @@
+body{
+    background-color: #F6F7F8;
+    height: 1195px;
+    
+    
+}
+
+.navbar{
+    display: flexbox;
+    background-color: #FFFFFF !important;
+    align-items: center !important;
+    border-radius: 70px;
+    margin: 20px 50px 0px 50px;
+
+}
+
+.nav-text{
+    font-family: Manrope !important;
+    font-size: 14px;
+    color: #072635 !important;
+    font-weight: bold !important;
+    justify-content: center;
+}
+
+.nav-images{
+    margin-right: 10px;
+}
+
+.nav-item{
+    margin: 0 10px 0 10px;
+}
+
+.patients-btn{
+    background-color: #01F0D0 ;
+    border-radius: 41px;
+    font-size: 14px;
+    color: #072635 !important;
+    font-weight: bold;
+    padding: 10px;
+}
+.brand-logo{
+    margin-left: 40px;
+}
+.discord {
+    display: flex;
+    gap: .5rem;
+  }
+.links img
+{
+  float:left;
+  gap: 0.3rem;
+
+  
+}
+
+.links h5 {
+  font-size: 14px;
+  overflow: hidden;
+  top: 35px;
+  left: 1361px;
+  width: 119px;
+  height: 19px;
+  text-align: left;
+ 
+}
+
+.links p {
+  font-size: 14px;
+  top: 54px;
+  left: 1361px;
+  width: 129px;
+  height: 19px;
+  text-align: left;
+  
+}
+
+
+.position-text{
+    font-size: 14px !important;
+    color:#707070 !important ; 
+
+}
+
+#dashboard-section{
+    margin: 50px 50px 50px 50px;
+}
+
+
+
+#patients-data{
+    width: 367px !important;
+    display: inline-block;
+    max-height: 1054px !important;
+    /* UI Properties */
+    background: var(--unnamed-color-ffffff) 0% 0% no-repeat padding-box;
+    background: #FFFFFF 0% 0% no-repeat padding-box;
+    border-radius: 16px;
+    opacity: 1;
+    overflow-y: auto;
+}
+
+/* width */
+#patients-data::-webkit-scrollbar {
+    width: 6px;
+    border-radius: 3px;
+    margin-top:50px !important;
+    padding: 3px 3px 3px 3px;
+  }
+  
+#patients-data::-webkit-scrollbar-track-piece  { 
+    height: 100px !important;
+    
+}
+  
+  /* Track */
+#patients-data::-webkit-scrollbar-track {
+    border-radius: 3px;
+    background: #E3E4E6;
+  }
+   
+  /* Handle */
+#patients-data::-webkit-scrollbar-thumb {
+    background: #072635 ; 
+    width: 6px;
+    border-radius: 3px;
+  }
+
+.patients-heading{
+    /* Layout Properties */
+    top: 142px !important;
+    left: 38px !important;
+    width: 100px !important;
+    height: 33px !important;
+    /* UI Properties */
+    text-align: left !important;
+    font: normal normal 800 24px/33px Manrope !important;
+    letter-spacing: 0px;
+    color: #072635;
+    font-size: 24px;
+    opacity: 1;
+    margin: 20px 0 30px 0;
+    padding: 16px 10px 16px 10px;
+}
+
+.magnify-glass{
+    top: 150px !important;
+    left: 347px !important;
+    width: 18px !important;
+    height: 18px !important;
+    margin: 45px 0 0 150px; 
+    align-items: end !important;
+    justify-content: end;
+}
+
+.user-data-div{
+    margin-top: 20px;
+    top: 218px !important;
+    left: 98px !important;
+    width: 97px !important;
+    height: 19px !important;
+}
+
+.user-data{
+    list-style: none;
+}
+
+.user-info{
+    margin: 20px 0 20px 0;
+    top: 215px !important;
+    left: 38px !important;
+    width: 317px !important;
+    height: 48px !important;
+}
+
+.user-profile-pic{
+    top: 215px !important;
+    left: 38px;
+    width: 48px !important;
+    height: 48px !important;
+    opacity: 1;
+
+}
+
+.user-name{
+    margin-right:150px;
+}
+
+.horizontal_dots{
+    display: flex;
+    justify-content: end !important;
+    align-items: end !important;
+    margin-left: 200px;
+    width: 18px !important;
+    height: 4px !important;
+   
+    
+}
