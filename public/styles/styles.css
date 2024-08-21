@@ -91,41 +91,15 @@ body{
 #patients-data{
     width: 367px !important;
     display: inline-block;
-    max-height: 800px !important;
+    height: 1054px !important;
     /* UI Properties */
     background: var(--unnamed-color-ffffff) 0% 0% no-repeat padding-box;
     background: #FFFFFF 0% 0% no-repeat padding-box;
     border-radius: 16px;
     opacity: 1;
-    overflow-y: auto;
+    overflow-y: hidden;
 }
-/*TODO: FIx the scroll Bar*/
-/* width */
-#patients-data::-webkit-scrollbar {
-    width: 6px;
-    border-radius: 3px;
-    margin-top:50px !important;
-    padding: 3px 3px 3px 3px;
-  }
-  
-#patients-data::-webkit-scrollbar-track-piece  { 
-    height: 100px !important;
-    
-}
-  
-  /* Track */
-#patients-data::-webkit-scrollbar-track {
-    border-radius: 3px;
-    background: #E3E4E6;
-    margin-top:100px !important;
-  }
-   
-  /* Handle */
-#patients-data::-webkit-scrollbar-thumb {
-    background: #072635 ; 
-    width: 6px;
-    border-radius: 3px;
-  }
+
 
 .patients-heading{
     /* Layout Properties */
@@ -163,8 +137,39 @@ body{
 }
 
 .user-data{
+    height: 1000px;
     list-style: none;
+    overflow-y: auto;
 }
+
+
+/* width */
+.user-data::-webkit-scrollbar {
+    width: 6px;
+    border-radius: 3px;
+    margin-top:50px !important;
+    padding: 3px 3px 3px 3px;
+  }
+  
+.user-data::-webkit-scrollbar-track-piece  { 
+    height: 80px !important;
+    
+}
+  
+  /* Track */
+.user-data::-webkit-scrollbar-track {
+    border-radius: 3px;
+    background: #E3E4E6;
+    margin-top:30px !important;
+    margin-bottom: 30px;
+  }
+   
+  /* Handle */
+.user-data::-webkit-scrollbar-thumb {
+    background: #072635 ; 
+    width: 6px;
+    border-radius: 3px;
+  }
 
 .user-info{
     margin: 20px 0 20px 0;
@@ -184,7 +189,7 @@ body{
 }
 
 .user-name{
-    margin-right:150px;
+    justify-content: left !important;
 }
 
 .horizontal_dots{
@@ -197,41 +202,67 @@ body{
    
     
 }
+/* --------------------- Diagnostic History ---------------------*/
+#patients-data-viz-container{
+    width: 766px !important;
+    height: 673px !important;
+    background: #FFFFFF; 
+    border-radius: 16px;
+    padding: 16px 16px 16px 16px;
+    margin: 0 20px 30px 20px;
+    text-align: center;
+}
+.diagnosis-hostory-heading{
+    text-align: left !important;
+
+}
+
 
 /* --------------------- Diagnostic List ---------------------*/
 #patient-diagnostic-list{
     width: 766px;
-    max-height: 350px !important;
+    height: 350px !important;
     border-radius: 16px;
     background: #FFFFFF !important;
-    padding: 16px 16px 16px 16px;
+    padding: 20px 20px 20px 20px;
     margin: 20px 20px 20px 20px !important;
-    overflow: auto;
+    overflow: hidden;
+    overflow-x: hidden ;
    
 }
 
-#patient-diagnostic-list::-webkit-scrollbar {
-    width: 6px;
-    border-radius: 3px;
-    padding: 3px 3px 3px 3px;
+.table-wrapper{
+    overflow-y: scroll !important;
+    overflow-x: hidden !important;
+    height: 250px;
+    position:relative !important;
+    width:100%;
+
   }
   
+.table-wrapper::-webkit-scrollbar {
+    width: 6px !important;
+    border-radius: 3px !important;
+    padding: 3px 3px 3px 3px !important;
+  }
 
   
   /* Track */
-#patient-diagnostic-list::-webkit-scrollbar-track {
-    border-radius: 3px;
+.table-wrapper::-webkit-scrollbar-track {
+    border-radius: 3px !important;
     background: #E3E4E6;
-    margin-top:150px !important;
-    margin-bottom: 10px !important;
+    margin-top:80px !important;
+    margin-bottom: 30px !important;
   }
    
   /* Handle */
-#patient-diagnostic-list::-webkit-scrollbar-thumb {
-    background: #072635 ; 
-    width: 6px;
-    border-radius: 3px;
+.table-wrapper::-webkit-scrollbar-thumb {
+    background: #072635 !important; 
+    width: 6px !important;
+    border-radius: 3px !important;
   }
+
+
 .diagnostics-heading{
     font-family: "Manrope", system-ui;
     font-optical-sizing: auto;
@@ -246,7 +277,6 @@ body{
 
 table{
     width: 726px !important;
-    overflow-y: scroll !important;
     
 }
 
@@ -415,7 +445,7 @@ tr{
 }
 
 .lab-result{
-     width: 367px;
+    width: 367px;
     height: 400px;
     /* UI Properties */
     background: #FFFFFF 0% 0% no-repeat padding-box;

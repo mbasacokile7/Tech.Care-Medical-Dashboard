@@ -79,7 +79,7 @@
                             <div class="discord">
                                 <img class=" nav dr-image user-profile-pic" src=<%=data.profile_picture%> alt="">
                               <div class="texts">
-                                <h5 class=" nav nav-text dr-name user-name"><%= data.name%></h5>
+                                <p class=" nav nav-text dr-name user-name"><%= data.name%></p>
                                 <img class="horizontal_dots" src="/images/horizontal_dots/horizontal_dots.png" alt="">
                                 <p class=" nav position-text"><%=data.gender%>, <%=data.age%></p>
                               </div>
@@ -100,8 +100,9 @@
 
 <!-- ------------- VISUALIZE SPECIFIC PATIENT DATA  ------------------>
             <div id="patients-data-viz" class="col">
-                <h2>Diagnosis History</h2>
-                <!---------Blood Pressure Visualization--------->
+                <div id= "patients-data-viz-container">
+                    <h2 class="diagnosis-hostory-heading">Diagnosis History</h2>
+                    <!---------Blood Pressure Visualization--------->
                 <div id="Blood-Pressure-Viz" class="row patient-graphs">
                     
 
@@ -109,15 +110,26 @@
                 </div>
                 <!---------Patient Vital Cards--------->
                 <div class= "row patients-vitals">
+                    <!--Respiratory Rate Vital Card-->
                     <div id="respitory-rate-vital" class="col vitals">
-
-
+                        <img src="/images/respiratory rate.svg" alt="">
+                        <p class="type-of-vital">Respiratory Rate</p>
+                        <p class="actual-vital-number">20 bpm</p>
+                        <p class="vital-state"> Normal</p>
                     </div>
+                    <!--Temperature Card-->
                     <div id="temperature-vital" class="col vitals">
-
-
+                        <img src="/images/temperature.svg" alt="">
+                        <p class="type-of-vital"> Temperature</p>
+                        <p class="actual-vital-number">98.6°F </p>
+                        <p class="vital-state">Normal</p>
                     </div>
+                    <!--Heart Rate Card-->
                     <div id="heart-rate-vital" class="col vitals">
+                        <img src="/images/HeartBPM.svg" alt="">
+                        <p class="type-of-vital">Heart Rate</p>
+                        <p class="actual-vital-number"> 78 bpm</p>
+                        <p class="vital-state"><span>&#9660</span> Lower than Average</p>
 
 
                     </div>
@@ -126,19 +138,20 @@
 
 
                 </div>
+
+                </div>
+                
+                
                 <!-- -------Diagnostic List--------->
-                <div id="patient-diagnostic-list" class="row">
+                <div id="patient-diagnostic-list" >
                     <p class="diagnostics-heading">Diagostic List</p>
-                    <div class="table-container">
+                    <div class= "table-wrapper">
                         <table>
-                           
                                 <tr class="table-header">
                                     <th  class="table-headings problem ">Problem/Diagnosis</th>
                                     <th class="table-headings row-2">Description</th>
                                     <th class="table-headings">Status</th>
                                 </tr>
-                            
-                           
                             <% const diagnosticList = userData[3].diagnostic_list; %>
                             <%diagnosticList.forEach((data) =>{%>
                                 <tr class="table-data">
