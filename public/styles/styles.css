@@ -5,6 +5,7 @@ body{
     
 }
 
+/* --------------------- NAVBAR --------------------- */
 .navbar{
     display: flexbox;
     background-color: #FFFFFF !important;
@@ -85,12 +86,12 @@ body{
     margin: 50px 50px 50px 50px;
 }
 
-
+/* ---------------- PATIENT-DATA-SECTION ----------------*/
 
 #patients-data{
     width: 367px !important;
     display: inline-block;
-    max-height: 1054px !important;
+    max-height: 800px !important;
     /* UI Properties */
     background: var(--unnamed-color-ffffff) 0% 0% no-repeat padding-box;
     background: #FFFFFF 0% 0% no-repeat padding-box;
@@ -98,7 +99,7 @@ body{
     opacity: 1;
     overflow-y: auto;
 }
-
+/*TODO: FIx the scroll Bar*/
 /* width */
 #patients-data::-webkit-scrollbar {
     width: 6px;
@@ -116,6 +117,7 @@ body{
 #patients-data::-webkit-scrollbar-track {
     border-radius: 3px;
     background: #E3E4E6;
+    margin-top:100px !important;
   }
    
   /* Handle */
@@ -195,3 +197,285 @@ body{
    
     
 }
+
+/* --------------------- Diagnostic List ---------------------*/
+#patient-diagnostic-list{
+    width: 766px;
+    max-height: 350px !important;
+    border-radius: 16px;
+    background: #FFFFFF !important;
+    padding: 16px 16px 16px 16px;
+    margin: 20px 20px 20px 20px !important;
+    overflow: auto;
+   
+}
+
+#patient-diagnostic-list::-webkit-scrollbar {
+    width: 6px;
+    border-radius: 3px;
+    padding: 3px 3px 3px 3px;
+  }
+  
+
+  
+  /* Track */
+#patient-diagnostic-list::-webkit-scrollbar-track {
+    border-radius: 3px;
+    background: #E3E4E6;
+    margin-top:150px !important;
+    margin-bottom: 10px !important;
+  }
+   
+  /* Handle */
+#patient-diagnostic-list::-webkit-scrollbar-thumb {
+    background: #072635 ; 
+    width: 6px;
+    border-radius: 3px;
+  }
+.diagnostics-heading{
+    font-family: "Manrope", system-ui;
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-size: 24px;
+    font-weight: 800 !important;
+    width: 176px !important;
+    height: 33px !important;
+    margin-bottom: 40px;
+    
+}
+
+table{
+    width: 726px !important;
+    overflow-y: scroll !important;
+    
+}
+
+
+td,th{
+    
+    padding: 20px 20px 20px 20px !important;
+    
+
+}
+
+row-2{
+    margin-left: 20px !important;
+}
+
+
+.table-header{
+    border-radius: 24px !important ;
+    background: #F6F7F8 !important;
+    text-align: left !important;
+    justify-content: center;
+    align-content: center;
+    border-top-right-radius: 24px !important;
+    border-top-left-radius: 24px !important;
+    padding: 20px 20px 20px 20px !important;
+
+}
+
+.table-headings{
+    font-family: Manrope !important;
+    font-weight: bold !important;
+    font-size: 14px;
+    
+
+}
+
+tr{
+    width: 723px !important;
+    height: 59px !important;
+    padding: 20px 20px 20px 20px !important;
+    border: #F6F7F8  ;
+    border-radius: 24px !important;
+    
+}
+
+.table-data{
+    font-family: Manrope;
+    font-size: 14px;
+    text-align: left !important;
+    background: #FFFFFF;
+    padding: 20px 20px 20px 20px !important;
+}
+
+/* ----------------- Patient Info -------------------- */
+#patient-info-container{
+    width: 367px;
+    height: 740px;
+    /* UI Properties */
+    background: #FFFFFF 0% 0% no-repeat padding-box;
+    border-radius: 16px;
+    padding: 16px 16px 16px 16px;
+}
+
+.user-info-container{
+    margin-bottom: 0px !important;
+}
+
+.user-profile-picture{
+    width: 200px !important;
+    height: 200px !important;
+    display: block !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    /*margin: 32px 83px 0 83px !important;*/
+
+}
+
+.user-infomation{
+    list-style: none;
+    text-align: left !important;
+    margin-right:20px !important;
+    padding-left: 1rem;
+}
+
+.user-particulars{
+    width: 200px !important;
+    /*height: 42px !important;*/
+}
+
+.info-icon{
+    width: 42px !important;
+    height:42px !important;
+}
+
+.specific-user-data-heading{
+    width: 180px !important;
+    height: 19px !important;
+    text-align: left !important;
+    font-family: Manrope !important;
+    font-size: 14px;
+    letter-spacing: 0px !important;
+    color: #072635 !important;
+    text-transform: capitalize !important;
+    opacity: 1 !important;
+    margin-bottom: 2px;
+
+}
+
+.specific-user-data{
+    text-align: left !important;
+    font: normal normal bold 14px/19px Manrope !important;
+    letter-spacing: 0px !important;
+    color: #072635 !important;
+    text-transform: capitalize !important;
+    opacity: 1 !important;
+    display: inline-block !important;
+    width: 180px !important;
+}
+
+.specific-user-name{
+    height: 33px !important;
+    text-align: center !important;
+    font: normal normal 800 24px/33px Manrope;
+    letter-spacing: 0px;
+    color: #072635;
+    opacity: 1;
+}
+
+.btn-wrapper{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.show-info-btn{
+    width: 220px;
+    height: 41px;
+    border-radius: 41px;
+    background-color: #01F0D0;
+    border: none;
+    font-family: "Manrope";
+    font-weight: 800;
+    font-size: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 11px 40px 11px 40px ;
+    
+    
+}
+
+/* ----------------- Lab Results -------------------- */
+#lab-results{
+    overflow-y: auto !important;
+}
+#lab-results-container{
+    width: 367px;
+    height: 250px;
+    /* UI Properties */
+    background: #FFFFFF 0% 0% no-repeat padding-box;
+    border-radius: 16px;
+    opacity: 1;
+    padding: 16px 16px 16px 16px;
+    margin-top:20px;
+    overflow: hidden;
+    
+}
+
+.lab-result{
+     width: 367px;
+    height: 400px;
+    /* UI Properties */
+    background: #FFFFFF 0% 0% no-repeat padding-box;
+    opacity: 1;
+    padding: 10px 10px 10px 16px !important;
+
+}
+
+#lab-results::-webkit-scrollbar {
+    width: 6px !important;
+    border-radius: 3px !important;
+    padding: 3px 3px 3px 3px !important;
+}
+
+  /* Track */
+#lab-results::-webkit-scrollbar-track {
+    border-radius: 3px;
+    background: #E3E4E6;
+    margin-top:90px !important;
+    margin-bottom: 10px !important;
+}
+   
+  /* Handle */
+#lab-results::-webkit-scrollbar-thumb {
+    background: #072635 ; 
+    width: 6px;
+    border-radius: 3px;
+  }
+
+.lab-results-heading{
+    font-family: "Manrope";
+    font-weight: 800;
+    font-size: 24px;
+    color: #072635;
+    width: 137px;
+    height: 33px;
+    margin: 20px 0 30px 10px;
+}
+.lab-result-column{
+    margin-right: 20px !important;
+}
+
+.lab-result-row{
+    width: 315px !important;
+    height: 40px !important;
+    margin: 10px 10px 10px 0;
+}
+
+.lab-result{
+    font-family: "Manrope";
+    font-size: 13px;
+    text-align: left;
+    display: inline-block !important;
+    width:200px !important;
+    text-align: left !important;
+}
+
+.download-icon{
+    width: 20px !important;
+    height: 20px !important;
+    text-align: right !important;  
+}
+

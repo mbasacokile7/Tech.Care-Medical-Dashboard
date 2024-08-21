@@ -47,10 +47,10 @@
       </div>       
         <ul class="nav">
             <li>
-                <a class="nav-link" href="#"><span class="nav-images"><img src="/public/images/settings/settings.png" alt=""></span></a>
+                <a class="nav-link" href="#"><span class="nav-images"><img src="/images/settings/settings.png" alt=""></span></a>
             </li>
             <li>
-                <a class="nav-link" href="#"><span class="nav-images"><img src="/public/images/vertical_dots/vertical_dots.png" alt=""></span>
+                <a class="nav-link" href="#"><span class="nav-images"><img src="/images/vertical_dots/vertical_dots.png" alt=""></span>
             </li>
         </ul>
 
@@ -101,13 +101,14 @@
 <!-- ------------- VISUALIZE SPECIFIC PATIENT DATA  ------------------>
             <div id="patients-data-viz" class="col">
                 <h2>Diagnosis History</h2>
-                <div class=" row patient-graphs">
+                <!---------Blood Pressure Visualization--------->
+                <div id="Blood-Pressure-Viz" class="row patient-graphs">
                     
 
                     
                 </div>
-                <!--Patient Vital Cards-->
-                <div class= " row patients-vitals">
+                <!---------Patient Vital Cards--------->
+                <div class= "row patients-vitals">
                     <div id="respitory-rate-vital" class="col vitals">
 
 
@@ -125,14 +126,127 @@
 
 
                 </div>
+                <!-- -------Diagnostic List--------->
+                <div id="patient-diagnostic-list" class="row">
+                    <p class="diagnostics-heading">Diagostic List</p>
+                    <div class="table-container">
+                        <table>
+                           
+                                <tr class="table-header">
+                                    <th  class="table-headings problem ">Problem/Diagnosis</th>
+                                    <th class="table-headings row-2">Description</th>
+                                    <th class="table-headings">Status</th>
+                                </tr>
+                            
+                           
+                            <% const diagnosticList = userData[3].diagnostic_list; %>
+                            <%diagnosticList.forEach((data) =>{%>
+                                <tr class="table-data">
+                                    <td class="table-data "><%=data.name%></td>
+                                    <td class="table-data row-2"><%=data.description%></td>
+                                    <td class="table-data"><%=data.status%></td>
+                                </tr>
+                            
+                            <%});%>
 
-                <div id=" row patient-diagnostic-list">
+                        </table>
+
+                    </div>
+
 
                 </div>
 
             </div>
     <!-- ------------- SHOW PATIENT CONTACT AND PARTICULARS ------------------>
             <div id="user-info" class="col">
+                <div id="patient-info-container" class="row">
+                    <div class="row user-info-container">
+                        <img class="user-profile-picture" src=<%=userData[3].profile_picture%> alt="">
+                        <p class="specific-user-name"><%=userData[3].name%></p>
+                    </div>
+                    
+                    <div class="col">
+                        <ul class="user-infomation">
+                            <li><!--Date of Birth-->
+                                <div class="links">
+                                    <div class="discord user-container">
+                                        <img class= "info-icon" src="/images/BirthIcon.svg" alt="">
+                                      <div class="user-particulars">
+                                        <p class=" specific-user-data-heading">Date of Birth</p>
+                                        <p class=" specific-user-data"><%=userData[3].date_of_birth%></p>
+                                      </div>
+                                    </div>
+                            </li>
+                            <li> <!--Gender-->
+                                <div class="links">
+                                    <div class="discord">
+                                        <img class= "info-icon" src="/images/FemaleIcon.svg" alt="">
+                                      <div class="user-particulars">
+                                        <p class=" specific-user-data-heading">Date of Birth</p>
+                                        <p class=" specific-user-data"><%=userData[3].gender%></p>
+                                      </div>
+                                    </div>
+                            </li>
+                            <li> <!--Conact Info-->
+                                <div class="links ">
+                                    <div class="discord">
+                                        <img class= "info-icon" src="/images/PhoneIcon.svg" alt="">
+                                      <div class="user-particulars">
+                                        <p class=" specific-user-data-heading">Conact Info</p>
+                                        <p class=" specific-user-data"><%=userData[3].phone_number%></p>
+                                      </div>
+                                    </div>
+                            </li>
+                            <li> <!--Emergency Contact-->
+                                <div class="links">
+                                    <div class="discord">
+                                        <img class= "info-icon" src="/images/PhoneIcon.svg" alt="">
+                                      <div class="user-particulars">
+                                        <p class=" specific-user-data-heading">Emergency Contact</p>
+                                        <p class=" specific-user-data"><%=userData[3].emergency_contact%></p>
+                                      </div>
+                                    </div>
+                            </li>
+                            <li> <!--Insurance Type-->
+                                <div class="links">
+                                    <div class="discord ">
+                                        <img class= "info-icon" src="/images/InsuranceIcon.svg" alt="">
+                                      <div class="user-particulars">
+                                        <p class=" specific-user-data-heading">Insurance Type</p>
+                                        <p class=" specific-user-data"><%=userData[3].insurance_type%></p>
+                                      </div>
+                                    </div>
+                            </li>
+                        </ul>
+                        <div class="btn-wrapper">
+                            <button class="show-info-btn">Show All Information</button>
+                        </div>
+                        
+                    </div>
+
+
+                </div>
+                <div id="lab-results-container" class="row">
+                    <div id="lab-results" class="col">
+                        <h2 class="lab-results-heading">Lab Results</h2>
+                        <%const labResults = userData[3].lab_results%>
+                        <%labResults.forEach((data)=>{%>
+                            <div class="row lab-result-row">
+                                <div class="col lab-result-column">
+                                    <p class="lab-result"><%=data%></p>
+                                </div>
+                                <div class="col">
+                                    <img class="download-icon" src="/images/download-icon/download_icon.png" alt="">
+                                </div>
+
+                            </div>
+
+
+                        <%})%>
+
+                    </div>
+
+                </div>
 
             </div>
         </div>
