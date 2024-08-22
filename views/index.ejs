@@ -104,6 +104,12 @@
                     <h2 class="diagnosis-hostory-heading">Diagnosis History</h2>
                     <!---------Blood Pressure Visualization--------->
                 <div id="Blood-Pressure-Viz" class="row patient-graphs">
+                    <div class="col">
+                        <canvas id="myChart" style="max-width:450px; max-height:250px; background:#F4F0FE"></canvas>
+                    </div>
+                    <div class="col">
+
+                    </div>
                     
 
                     
@@ -112,24 +118,24 @@
                 <div class= "row patients-vitals">
                     <!--Respiratory Rate Vital Card-->
                     <div id="respitory-rate-vital" class="col vitals">
-                        <img src="/images/respiratory rate.svg" alt="">
+                        <img class="vital-svg" src="/images/respiratory rate.svg" alt="">
                         <p class="type-of-vital">Respiratory Rate</p>
                         <p class="actual-vital-number">20 bpm</p>
                         <p class="vital-state"> Normal</p>
                     </div>
                     <!--Temperature Card-->
                     <div id="temperature-vital" class="col vitals">
-                        <img src="/images/temperature.svg" alt="">
+                        <img class="vital-svg"  src="/images/temperature.svg" alt="">
                         <p class="type-of-vital"> Temperature</p>
                         <p class="actual-vital-number">98.6°F </p>
                         <p class="vital-state">Normal</p>
                     </div>
                     <!--Heart Rate Card-->
                     <div id="heart-rate-vital" class="col vitals">
-                        <img src="/images/HeartBPM.svg" alt="">
+                        <img class="vital-svg"  src="/images/HeartBPM.svg" alt="">
                         <p class="type-of-vital">Heart Rate</p>
                         <p class="actual-vital-number"> 78 bpm</p>
-                        <p class="vital-state"><span>&#9660</span> Lower than Average</p>
+                        <p class="heart-rate-state"><span class="down-arrow">&#9660</span> Lower than Average</p>
 
 
                     </div>
@@ -274,7 +280,53 @@
 
     
 
-
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        new Chart("myChart", {
+          type: "line",
+          data: {
+            labels: <%-  JSON.stringify(xlabelData)%>,
+            datasets: [{ 
+              data: <%-  JSON.stringify(new_systolicData) %>,
+              pointRadius: 6,
+              pointBorderColor: "white",
+              borderColor: "#BF40BF",
+              pointBorderColor: "white",
+              pointBackgroundColor: "#E66FD2",
+              borderWidth: 2,
+              fill: false,
+              tension:0.4
+            }, { 
+              data: <%-  JSON.stringify(new_diastolicData) %>,
+              pointRadius: 6,
+              pointBackgroundColor: "#8C6FE6",
+              pointBorderColor: "white",
+              borderColor:"#800080",
+              borderWidth: 2,
+              fill: false,
+              tension:0.4
+            }]
+          },
+          options: {
+            plugins:{legend: {display: false}},
+            scales:{
+              x:{
+                grid: {
+                  display: false
+                      },
+                ticks:{padding: 4}
+                },
+              y:{
+                ticks:{padding: 8},
+                font:{
+                  size:12
+                }
+              }
+              }
+            
+          }
+        });
+        </script>
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous"></script> 
 </body>

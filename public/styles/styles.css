@@ -203,6 +203,9 @@ body{
     
 }
 /* --------------------- Diagnostic History ---------------------*/
+/* ---------------- Blood Pressure Graph Section ---------------- */
+
+/* ---------------- Vitals Section ---------------- */
 #patients-data-viz-container{
     width: 766px !important;
     height: 673px !important;
@@ -217,6 +220,74 @@ body{
 
 }
 
+.vitals{
+    width: 228px !important;
+    height: 242px !important;
+    margin: 12px 12px 12px 12px;
+    border-radius: 12px;
+}
+
+#respitory-rate-vital{
+    background: #E0F3FA !important;
+}
+
+#temperature-vital{
+   background: #FFE6E9;
+}
+
+.vital-svg{
+    margin: 16px 0 16px 0;
+}
+
+#heart-rate-vital{
+   background: #FFE6F1; 
+}
+
+.type-of-vital{
+    width: 125px;
+    height: 22px;
+    font-family: "Manrope";
+    font-size: 16px; 
+    color: #072635;
+    text-align: left;
+    text-transform: capitalize;
+    margin-bottom: 0px;
+
+
+}
+
+.actual-vital-number{
+    width: 109px;
+    height: 41px;
+    font-size:30px;
+    font-family: Manrope;
+    font-weight: 800;
+    text-align: left;
+    color: #072635;
+    margin-bottom: 17px;
+}
+
+.vital-state{
+    width: 46px;
+    height: 19px;
+    text-align: left;
+    color: #072635;
+    font-family: Manrope;
+    font-size: 14px;
+}
+.heart-rate-state{
+    width: 150px !important;
+    text-align: left;
+    color: #072635;
+    font-family: Manrope;
+    font-size: 14px;
+
+}
+.down-arrow{
+    width: 10px;
+    height: 5px;
+    margin-right: 5px;
+}
 
 /* --------------------- Diagnostic List ---------------------*/
 #patient-diagnostic-list{
