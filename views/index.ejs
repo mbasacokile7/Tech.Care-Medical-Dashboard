@@ -74,7 +74,7 @@
                 </div>
                 <ul class="user-data" >
                     <% userData.forEach((data) => {%>
-                    <li>  
+                    <li class ="<%= data.name%>">  
                         <div class="link user-info">
                             <div class="discord">
                                 <img class=" nav dr-image user-profile-pic" src=<%=data.profile_picture%> alt="">
@@ -104,10 +104,22 @@
                     <h2 class="diagnosis-hostory-heading">Diagnosis History</h2>
                     <!---------Blood Pressure Visualization--------->
                 <div id="Blood-Pressure-Viz" class="row patient-graphs">
-                    <div class="col">
-                        <canvas id="myChart" style="max-width:450px; max-height:250px; background:#F4F0FE"></canvas>
+                  <p class="blood-pressure-heading">Blood Pressure <span class="blood-pressure-duration">Last 6 months<span class="expand-svg"><img class="expandMore-svg" src="/images/expandMore.svg" alt=""></span></p>
+                    <div id="chart-container" class="col">
+                        <canvas id="myChart" style="max-width:500px; max-height:280px; background:#F4F0FE"></canvas>
                     </div>
-                    <div class="col">
+                    <div id="blood-pressure-legend" class="col">
+                      <div class="row blood-pressure-data-points">
+                        <p class="type-blood-pressure"><span class="dot-systolic"></span> Systolic</p>
+                        <p class="type-blood-pressure-data">160</p>
+                        <p class="type-blood-pressure-status"><span class="up-arrow"><img src="/images/ArrowUp.svg"></span>Higher than Average</p>
+                      </div>
+                      <hr class="legend-line">
+                      <div class=" row blood-pressure-data-points">
+                        <p class="type-blood-pressure"><span class="dot-diastolic"></span> Diastolic</p>
+                        <p class="type-blood-pressure-data">78</p>
+                        <p class="type-blood-pressure-status"><span class="down-arrow"><img src="/images/ArrowDown.svg" alt=""></span>Lower than Average</p>
+                      </div>
 
                     </div>
                     
@@ -139,10 +151,6 @@
 
 
                     </div>
-
-
-
-
                 </div>
 
                 </div>
@@ -314,11 +322,16 @@
                 grid: {
                   display: false
                       },
-                ticks:{padding: 4}
+                ticks:{padding: 4, color:"#072635"},
+                font:{
+                  family: "Manrope",
+                  size:12
+                }
                 },
               y:{
-                ticks:{padding: 8},
+                ticks:{padding: 8, color:"#072635"},
                 font:{
+                  family: "Manrope",
                   size:12
                 }
               }

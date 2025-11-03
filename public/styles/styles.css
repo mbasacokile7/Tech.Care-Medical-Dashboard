@@ -3,6 +3,7 @@ body{
     height: 1195px;
     
     
+    
 }
 
 /* --------------------- NAVBAR --------------------- */
@@ -12,6 +13,7 @@ body{
     align-items: center !important;
     border-radius: 70px;
     margin: 20px 50px 0px 50px;
+    width: 1564px;
 
 }
 
@@ -142,6 +144,11 @@ body{
     overflow-y: auto;
 }
 
+.Jessica{
+    background: #D8FCF7;
+    
+}
+
 
 /* width */
 .user-data::-webkit-scrollbar {
@@ -204,6 +211,112 @@ body{
 }
 /* --------------------- Diagnostic History ---------------------*/
 /* ---------------- Blood Pressure Graph Section ---------------- */
+#Blood-Pressure-Viz{
+    background:#F4F0FE;
+    width: 730px;
+    height: 298px;
+    border-radius: 12px;
+    margin: 20px 20px 20px 0px;
+}
+#chart-container{
+    max-width:500px;
+    max-height: 280px;
+}
+.blood-pressure-heading{
+    text-align: left !important;
+    color: #072635;
+    font-family: "Manrope";
+    font-size: 18px;
+    font-weight: bold;
+    margin: 16px 0 0 0;
+}
+.blood-pressure-duration{
+    font-family: "Manrope";
+    font-size: 14px;
+    font-weight: 200;
+    margin-left: 188.35px
+}
+.expand-svg{
+    margin-left:16px !important;
+}
+
+canvas{
+    height:280 !important;
+    width:500px !important
+}
+
+#blood-pressure-legend{
+    position: absolute;
+    top: 231px !important;
+    left: 939px !important;
+    width: 208px;
+    height: 201px;
+    margin: 16px 16px 120px 0px !important;
+}
+.legend-line{
+    margin: 16px 0 16px 0 !important;
+    width: 208px;
+    height: 1px;
+    background: #CBC8D4
+}
+.blood-pressure-data-points{
+    width: 149px;
+    height: 84px;
+    text-align: left;
+    padding-left: 10px;
+}
+
+.type-blood-pressure{
+    color: #072635;
+    font-family: 'Manrope';
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom:5px;
+    display: inline-block;
+    margin
+}
+
+.dot-systolic{
+    height: 14px;
+    width: 14px;
+    background-color: #E66FD2;
+    border-radius: 50%;
+    display: inline-block;
+
+}
+
+.dot-diastolic{
+    height: 14px;
+    width: 14px;
+    background-color: #8C6FE6;
+    border-radius: 50%;
+    display: inline-block;
+
+}
+
+.type-blood-pressure-data{
+    font-size: 22px;
+    font-family: 'Manrope';
+    color: #072635;
+    font-weight: bold;
+    margin: 1px 0 0 0 !important;
+
+
+}
+
+.type-blood-pressure-status{
+    color: #072635;
+    font-family: 'Manrope';
+    font-size: 12px;
+    font-weight: 300;
+    width: 200px !important;
+    display: inline-block !important;
+    padding-right:0;
+}
+
+.up-arrow{
+    margin-right: 5px;
+}
 
 /* ---------------- Vitals Section ---------------- */
 #patients-data-viz-container{
@@ -416,7 +529,7 @@ tr{
 }
 
 .user-profile-picture{
-    width: 200px !important;
+    width: 225px !important;
     height: 200px !important;
     display: block !important;
     margin-left: auto !important;
