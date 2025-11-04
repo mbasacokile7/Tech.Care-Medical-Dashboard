@@ -110,43 +110,6 @@ body {
     width: 100%;
 }
 
-/* Mobile Sidebar Toggles */
-.sidebar-toggle {
-    display: none;
-    position: fixed;
-    z-index: 1000;
-    background: #FFFFFF;
-    border: none;
-    border-radius: 50%;
-    width: 48px;
-    height: 48px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    cursor: pointer;
-    align-items: center;
-    justify-content: center;
-}
-
-.patients-toggle {
-    left: 16px;
-    top: 50%;
-}
-
-.info-toggle {
-    right: 16px;
-    top: 50%;
-}
-
-/* Sidebar Transitions */
-@keyframes slideInLeft {
-    from { transform: translateX(-100%); }
-    to { transform: translateX(0); }
-}
-
-@keyframes slideInRight {
-    from { transform: translateX(100%); }
-    to { transform: translateX(0); }
-}
-
 /* Responsive Design */
 @media (max-width: 1440px) {
     .dashboard-wrapper {
@@ -165,74 +128,18 @@ body {
     }
 }
 
-/* Tablet and Mobile Styles */
 @media (max-width: 991px) {
-    /* Show toggle buttons */
-    .sidebar-toggle {
-        display: flex;
-    }
-
-    /* Hide sidebars by default */
-    #patients-data,
-    #user-info {
-        position: fixed;
-        top: 0;
-        height: 100vh !important;
-        width: 320px !important;
-        z-index: 999;
-        background: #FFFFFF;
-        transition: transform 0.3s ease-in-out;
-    }
-
-    #patients-data {
-        left: 0;
-        transform: translateX(-100%);
-    }
-
-    #user-info {
-        right: 0;
-        transform: translateX(100%);
-    }
-
-    /* Active states for sidebars */
-    #patients-data.active {
-        transform: translateX(0);
-    }
-
-    #user-info.active {
-        transform: translateX(0);
-    }
-
-    /* Overlay for when sidebar is open */
-    .sidebar-overlay {
-        display: none;
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: rgba(0,0,0,0.5);
-        z-index: 998;
-    }
-
-    .sidebar-overlay.active {
-        display: block;
-    }
-
-    /* Adjust main content for mobile */
-    #patients-data-viz {
-        width: 100% !important;
-        margin: 0;
-    }
-
-    #patients-data-viz-container {
-        width: 100% !important;
-        margin: 0;
-        padding: 16px;
-    }
-
+    /* Tablet Layout */
     .dashboard-row {
-        gap: 0;
+        gap: 15px;
+    }
+    
+    #patients-data {
+        width: 300px !important;
+    }
+    
+    .navbar .nav-text {
+        font-size: 12px;
     }
 }
 

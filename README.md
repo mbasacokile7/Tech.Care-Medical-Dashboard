@@ -24,7 +24,6 @@ A modern, interactive healthcare dashboard built with Node.js and Express, featu
 
 - **Modern UI/UX**
   - Clean, professional interface
-  - Responsive design
   - Interactive elements
   - Intuitive navigation
 
@@ -78,7 +77,7 @@ A modern, interactive healthcare dashboard built with Node.js and Express, featu
 
 ## Project Structure
 
-\`\`\`
+```
 Tech.Care-Medical-Dashboard/
 ├── public/
 │   ├── images/        # Image assets
@@ -87,7 +86,7 @@ Tech.Care-Medical-Dashboard/
 │   └── index.ejs      # Main dashboard template
 ├── index.js           # Express server and routes
 └── package.json       # Project dependencies
-\`\`\`
+```
 
 ## Key Features Implementation
 

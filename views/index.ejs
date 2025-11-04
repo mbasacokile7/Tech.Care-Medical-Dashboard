@@ -12,15 +12,6 @@
 </head>
 <body>
     <div class="dashboard-wrapper">
-    <!-- Mobile Sidebar Toggles -->
-    <button class="sidebar-toggle patients-toggle" aria-label="Toggle patients list">
-        <img src="/images/group/group_.png" alt="Patients" width="24" height="24">
-    </button>
-    <button class="sidebar-toggle info-toggle" aria-label="Toggle patient info">
-        <img src="/images/user-info.png" alt="Patient Info" width="24" height="24">
-    </button>
-    <div class="sidebar-overlay"></div>
-    
     <!------------------------------- NAV BAR ------------------------------->
 
     <!-- Image and text -->
@@ -480,66 +471,6 @@
     </script>
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous"></script> 
-
-    <!-- Sidebar Control Script -->
-    <script>
-      document.addEventListener('DOMContentLoaded', function() {
-        const patientsToggle = document.querySelector('.patients-toggle');
-        const infoToggle = document.querySelector('.info-toggle');
-        const overlay = document.querySelector('.sidebar-overlay');
-        const patientsData = document.getElementById('patients-data');
-        const userInfo = document.getElementById('user-info');
-        
-        // Function to close all sidebars
-        function closeAllSidebars() {
-          patientsData.classList.remove('active');
-          userInfo.classList.remove('active');
-          overlay.classList.remove('active');
-          document.body.style.overflow = '';
-        }
-        
-        // Toggle patients sidebar
-        patientsToggle.addEventListener('click', function() {
-          patientsData.classList.toggle('active');
-          userInfo.classList.remove('active');
-          overlay.classList.toggle('active');
-          document.body.style.overflow = patientsData.classList.contains('active') ? 'hidden' : '';
-        });
-        
-        // Toggle info sidebar
-        infoToggle.addEventListener('click', function() {
-          userInfo.classList.toggle('active');
-          patientsData.classList.remove('active');
-          overlay.classList.toggle('active');
-          document.body.style.overflow = userInfo.classList.contains('active') ? 'hidden' : '';
-        });
-        
-        // Close sidebars when clicking overlay
-        overlay.addEventListener('click', closeAllSidebars);
-        
-        // Close sidebars when selecting a patient (mobile only)
-        const patientItems = document.querySelectorAll('.user-data li');
-        patientItems.forEach(item => {
-          item.addEventListener('click', function() {
-            if (window.innerWidth <= 991) {
-              closeAllSidebars();
-            }
-          });
-        });
-        
-        // Handle resize
-        let resizeTimeout;
-        window.addEventListener('resize', function() {
-          clearTimeout(resizeTimeout);
-          resizeTimeout = setTimeout(function() {
-            if (window.innerWidth > 991) {
-              closeAllSidebars();
-              document.body.style.overflow = '';
-            }
-          }, 250);
-        });
-      });
-    </script>
     </div>
 </body>
 </html>
