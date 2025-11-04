@@ -11,7 +11,16 @@
     <link rel="stylesheet" href="/styles/styles.css">
 </head>
 <body>
-
+    <div class="dashboard-wrapper">
+    <!-- Mobile Sidebar Toggles -->
+    <button class="sidebar-toggle patients-toggle" aria-label="Toggle patients list">
+        <img src="/images/group/group_.png" alt="Patients" width="24" height="24">
+    </button>
+    <button class="sidebar-toggle info-toggle" aria-label="Toggle patient info">
+        <img src="/images/user-info.png" alt="Patient Info" width="24" height="24">
+    </button>
+    <div class="sidebar-overlay"></div>
+    
     <!------------------------------- NAV BAR ------------------------------->
 
     <!-- Image and text -->
@@ -72,19 +81,19 @@
                         <img class="magnify-glass" src="/images/magnifiy-glass/magnify-glass.png" alt="">                   
                     </div>
                 </div>
-                <ul class="user-data" >
-                    <% userData.forEach((data) => {%>
-                    <li class ="<%= data.name%>">  
+<ul class="user-data" >
+                    <% userData.forEach((data, idx) => {%>
+          <li class="patient-item" data-index="<%= idx %>">  
                         <div class="link user-info">
                             <div class="discord">
-                                <img class=" nav dr-image user-profile-pic" src=<%=data.profile_picture%> alt="">
+                                <img class=" nav dr-image user-profile-pic" src="<%=data.profile_picture%>" alt="">
                               <div class="texts">
                                 <p class=" nav nav-text dr-name user-name"><%= data.name%></p>
                                 <img class="horizontal_dots" src="/images/horizontal_dots/horizontal_dots.png" alt="">
                                 <p class=" nav position-text"><%=data.gender%>, <%=data.age%></p>
                               </div>
                             </div>
-                            
+                             
                         
                           </div>  
                     </li>
@@ -92,9 +101,7 @@
                     <%} )%>
                  
 
-                </ul>
-          
-               
+                </ul>               
                
             </div>
 
@@ -103,25 +110,34 @@
                 <div id= "patients-data-viz-container">
                     <h2 class="diagnosis-hostory-heading">Diagnosis History</h2>
                     <!---------Blood Pressure Visualization--------->
-                <div id="Blood-Pressure-Viz" class="row patient-graphs">
-                  <p class="blood-pressure-heading">Blood Pressure <span class="blood-pressure-duration">Last 6 months<span class="expand-svg"><img class="expandMore-svg" src="/images/expandMore.svg" alt=""></span></p>
-                    <div id="chart-container" class="col">
-                        <canvas id="myChart" style="max-width:500px; max-height:280px; background:#F4F0FE"></canvas>
+                <div id="Blood-Pressure-Viz" class="patient-graphs">
+                  <p class="blood-pressure-heading">
+                    Blood Pressure 
+                    <span class="blood-pressure-duration">
+                      Last 6 months
+                      <span class="expand-svg">
+                        <img class="expandMore-svg" src="/images/expandMore.svg" alt="">
+                      </span>
+                    </span>
+                  </p>
+                  <div class="blood-pressure-content">
+                    <div id="chart-container">
+                        <canvas id="myChart" class="chart-canvas"></canvas>
                     </div>
-                    <div id="blood-pressure-legend" class="col">
-                      <div class="row blood-pressure-data-points">
+                    <div id="blood-pressure-legend">
+                      <div class="blood-pressure-data-points">
                         <p class="type-blood-pressure"><span class="dot-systolic"></span> Systolic</p>
                         <p class="type-blood-pressure-data">160</p>
                         <p class="type-blood-pressure-status"><span class="up-arrow"><img src="/images/ArrowUp.svg"></span>Higher than Average</p>
                       </div>
                       <hr class="legend-line">
-                      <div class=" row blood-pressure-data-points">
+                      <div class="blood-pressure-data-points">
                         <p class="type-blood-pressure"><span class="dot-diastolic"></span> Diastolic</p>
                         <p class="type-blood-pressure-data">78</p>
                         <p class="type-blood-pressure-status"><span class="down-arrow"><img src="/images/ArrowDown.svg" alt=""></span>Lower than Average</p>
                       </div>
-
                     </div>
+                  </div>
                     
 
                     
@@ -132,21 +148,21 @@
                     <div id="respitory-rate-vital" class="col vitals">
                         <img class="vital-svg" src="/images/respiratory rate.svg" alt="">
                         <p class="type-of-vital">Respiratory Rate</p>
-                        <p class="actual-vital-number">20 bpm</p>
+                        <p id="resp-rate-value" class="actual-vital-number">20 bpm</p>
                         <p class="vital-state"> Normal</p>
                     </div>
                     <!--Temperature Card-->
                     <div id="temperature-vital" class="col vitals">
                         <img class="vital-svg"  src="/images/temperature.svg" alt="">
                         <p class="type-of-vital"> Temperature</p>
-                        <p class="actual-vital-number">98.6°F </p>
+                        <p id="temp-value" class="actual-vital-number">98.6°F </p>
                         <p class="vital-state">Normal</p>
                     </div>
                     <!--Heart Rate Card-->
                     <div id="heart-rate-vital" class="col vitals">
                         <img class="vital-svg"  src="/images/HeartBPM.svg" alt="">
                         <p class="type-of-vital">Heart Rate</p>
-                        <p class="actual-vital-number"> 78 bpm</p>
+                        <p id="hr-value" class="actual-vital-number"> 78 bpm</p>
                         <p class="heart-rate-state"><span class="down-arrow">&#9660</span> Lower than Average</p>
 
 
@@ -166,6 +182,7 @@
                                     <th class="table-headings row-2">Description</th>
                                     <th class="table-headings">Status</th>
                                 </tr>
+                                <tbody id="diagnostic-tbody">
                             <% const diagnosticList = userData[3].diagnostic_list; %>
                             <%diagnosticList.forEach((data) =>{%>
                                 <tr class="table-data">
@@ -175,6 +192,7 @@
                                 </tr>
                             
                             <%});%>
+                            </tbody>
 
                         </table>
 
@@ -188,8 +206,8 @@
             <div id="user-info" class="col">
                 <div id="patient-info-container" class="row">
                     <div class="row user-info-container">
-                        <img class="user-profile-picture" src=<%=userData[3].profile_picture%> alt="">
-                        <p class="specific-user-name"><%=userData[3].name%></p>
+                        <img id="detail-profile-picture" class="user-profile-picture" src="<%=userData[3].profile_picture%>" alt="">
+                        <p id="detail-name" class="specific-user-name"><%=userData[3].name%></p>
                     </div>
                     
                     <div class="col">
@@ -200,7 +218,7 @@
                                         <img class= "info-icon" src="/images/BirthIcon.svg" alt="">
                                       <div class="user-particulars">
                                         <p class=" specific-user-data-heading">Date of Birth</p>
-                                        <p class=" specific-user-data"><%=userData[3].date_of_birth%></p>
+                                        <p id="detail-dob" class=" specific-user-data"><%=userData[3].date_of_birth%></p>
                                       </div>
                                     </div>
                             </li>
@@ -209,8 +227,8 @@
                                     <div class="discord">
                                         <img class= "info-icon" src="/images/FemaleIcon.svg" alt="">
                                       <div class="user-particulars">
-                                        <p class=" specific-user-data-heading">Date of Birth</p>
-                                        <p class=" specific-user-data"><%=userData[3].gender%></p>
+                                        <p class=" specific-user-data-heading">Gender</p>
+                                        <p id="detail-gender" class=" specific-user-data"><%=userData[3].gender%></p>
                                       </div>
                                     </div>
                             </li>
@@ -219,8 +237,8 @@
                                     <div class="discord">
                                         <img class= "info-icon" src="/images/PhoneIcon.svg" alt="">
                                       <div class="user-particulars">
-                                        <p class=" specific-user-data-heading">Conact Info</p>
-                                        <p class=" specific-user-data"><%=userData[3].phone_number%></p>
+                                        <p class=" specific-user-data-heading">Contact Info</p>
+                                        <p id="detail-phone" class=" specific-user-data"><%=userData[3].phone_number%></p>
                                       </div>
                                     </div>
                             </li>
@@ -230,7 +248,7 @@
                                         <img class= "info-icon" src="/images/PhoneIcon.svg" alt="">
                                       <div class="user-particulars">
                                         <p class=" specific-user-data-heading">Emergency Contact</p>
-                                        <p class=" specific-user-data"><%=userData[3].emergency_contact%></p>
+                                        <p id="detail-emergency" class=" specific-user-data"><%=userData[3].emergency_contact%></p>
                                       </div>
                                     </div>
                             </li>
@@ -240,7 +258,7 @@
                                         <img class= "info-icon" src="/images/InsuranceIcon.svg" alt="">
                                       <div class="user-particulars">
                                         <p class=" specific-user-data-heading">Insurance Type</p>
-                                        <p class=" specific-user-data"><%=userData[3].insurance_type%></p>
+                                        <p id="detail-insurance" class=" specific-user-data"><%=userData[3].insurance_type%></p>
                                       </div>
                                     </div>
                             </li>
@@ -256,6 +274,7 @@
                 <div id="lab-results-container" class="row">
                     <div id="lab-results" class="col">
                         <h2 class="lab-results-heading">Lab Results</h2>
+                        <div id="lab-results-list">
                         <%const labResults = userData[3].lab_results%>
                         <%labResults.forEach((data)=>{%>
                             <div class="row lab-result-row">
@@ -270,6 +289,7 @@
 
 
                         <%})%>
+                        </div>
 
                     </div>
 
@@ -289,58 +309,237 @@
     
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
     <script>
-        new Chart("myChart", {
-          type: "line",
-          data: {
-            labels: <%-  JSON.stringify(xlabelData)%>,
-            datasets: [{ 
-              data: <%-  JSON.stringify(new_systolicData) %>,
-              pointRadius: 6,
-              pointBorderColor: "white",
-              borderColor: "#BF40BF",
-              pointBorderColor: "white",
-              pointBackgroundColor: "#E66FD2",
-              borderWidth: 2,
-              fill: false,
-              tension:0.4
-            }, { 
-              data: <%-  JSON.stringify(new_diastolicData) %>,
-              pointRadius: 6,
-              pointBackgroundColor: "#8C6FE6",
-              pointBorderColor: "white",
-              borderColor:"#800080",
-              borderWidth: 2,
-              fill: false,
-              tension:0.4
-            }]
-          },
-          options: {
-            plugins:{legend: {display: false}},
-            scales:{
-              x:{
-                grid: {
-                  display: false
-                      },
-                ticks:{padding: 4, color:"#072635"},
-                font:{
-                  family: "Manrope",
-                  size:12
-                }
-                },
-              y:{
-                ticks:{padding: 8, color:"#072635"},
-                font:{
-                  family: "Manrope",
-                  size:12
-                }
-              }
-              }
-            
+      // expose server-side data for client interaction
+      window.USER_DATA = <%- JSON.stringify(userData) %>;
+
+      const initialLabels = <%- JSON.stringify(xlabelData) %>;
+      const initialSystolic = <%- JSON.stringify(new_systolicData) %>;
+      const initialDiastolic = <%- JSON.stringify(new_diastolicData) %>;
+
+      // create chart instance and store reference
+      const ctx = document.getElementById('myChart').getContext('2d');
+      const myChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: initialLabels,
+          datasets: [{
+            data: initialSystolic,
+            pointRadius: 6,
+            borderColor: '#BF40BF',
+            pointBackgroundColor: '#E66FD2',
+            pointBorderColor: 'white',
+            borderWidth: 2,
+            fill: false,
+            tension: 0.4
+          },{
+            data: initialDiastolic,
+            pointRadius: 6,
+            pointBackgroundColor: '#8C6FE6',
+            pointBorderColor: 'white',
+            borderColor: '#800080',
+            borderWidth: 2,
+            fill: false,
+            tension: 0.4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false }, ticks: { padding: 4, color: '#072635' } },
+            y: { ticks: { padding: 8, color: '#072635' } }
           }
+        }
+      });
+
+      // helper: safe text
+      function safe(val, fallback='') { return (val===undefined||val===null)?fallback:val }
+
+      // render functions
+      function renderDiagnostics(patient){
+        const tbody = document.getElementById('diagnostic-tbody');
+        if(!tbody) return;
+        tbody.innerHTML = '';
+        const list = patient.diagnostic_list || [];
+        list.forEach(item => {
+          const tr = document.createElement('tr'); tr.className='table-data';
+          const td1 = document.createElement('td'); td1.className='table-data'; td1.textContent = safe(item.name);
+          const td2 = document.createElement('td'); td2.className='table-data row-2'; td2.textContent = safe(item.description);
+          const td3 = document.createElement('td'); td3.className='table-data'; td3.textContent = safe(item.status);
+          tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3);
+          tbody.appendChild(tr);
         });
-        </script>
+      }
+
+      function renderLabResults(patient){
+        const container = document.getElementById('lab-results-list');
+        if(!container) return;
+        container.innerHTML = '';
+        const labs = patient.lab_results || [];
+        labs.forEach(l => {
+          const row = document.createElement('div'); row.className='row lab-result-row';
+          const c1 = document.createElement('div'); c1.className='col lab-result-column';
+          const p = document.createElement('p'); p.className='lab-result'; p.textContent = l;
+          c1.appendChild(p);
+          const c2 = document.createElement('div'); c2.className='col';
+          const img = document.createElement('img'); img.className='download-icon'; img.src='/images/download-icon/download_icon.png';
+          c2.appendChild(img);
+          row.appendChild(c1); row.appendChild(c2);
+          container.appendChild(row);
+        });
+      }
+
+      function renderPatientInfo(patient){
+        const img = document.getElementById('detail-profile-picture'); if(img) img.src = safe(patient.profile_picture, img.src);
+        const name = document.getElementById('detail-name'); if(name) name.textContent = safe(patient.name);
+        const dob = document.getElementById('detail-dob'); if(dob) dob.textContent = safe(patient.date_of_birth);
+        const gender = document.getElementById('detail-gender'); if(gender) gender.textContent = safe(patient.gender);
+        const phone = document.getElementById('detail-phone'); if(phone) phone.textContent = safe(patient.phone_number);
+        const emergency = document.getElementById('detail-emergency'); if(emergency) emergency.textContent = safe(patient.emergency_contact);
+        const insurance = document.getElementById('detail-insurance'); if(insurance) insurance.textContent = safe(patient.insurance_type);
+      }
+
+      function renderVitals(patient){
+        const history = patient.diagnosis_history || [];
+        const last = history[0] || {};
+        
+        // Extract values and units from vital objects, with fallbacks
+        const getVitalValue = (vital, defaultValue) => {
+          if (!vital) return defaultValue;
+          if (typeof vital === 'string') return vital;
+          return vital.value ? `${vital.value}${vital.unit ? ' ' + vital.unit : ''}` : defaultValue;
+        };
+        
+        const resp = getVitalValue(last.respiratory_rate || patient.respiratory_rate, '20 bpm');
+        const temp = getVitalValue(last.temperature || patient.temperature, '98.6°F');
+        const hr = getVitalValue(last.heart_rate || patient.heart_rate, '78 bpm');
+        
+        const respEl = document.getElementById('resp-rate-value'); if(respEl) respEl.textContent = resp;
+        const tempEl = document.getElementById('temp-value'); if(tempEl) tempEl.textContent = temp;
+        const hrEl = document.getElementById('hr-value'); if(hrEl) hrEl.textContent = hr;
+      }
+
+      function updateChart(patient){
+        const history = patient.diagnosis_history || [];
+        const slice = history.slice(0,6);
+        // raw date strings from history (most recent first), then reverse to chronological
+        let labels = slice.map(h => h.date || h.recorded_at || '').reverse();
+        const sys = slice.map(h => (h.blood_pressure && h.blood_pressure.systolic && h.blood_pressure.systolic.value) || null).reverse();
+        const dias = slice.map(h => (h.blood_pressure && h.blood_pressure.diastolic && h.blood_pressure.diastolic.value) || null).reverse();
+
+        // Format labels to short month + year (e.g., "Oct, 2023"). If a label isn't a valid date,
+        // fall back to the original string. If there are no history labels, fall back to initialLabels
+        const formatted = labels.map(l => {
+          if(!l) return l;
+          const d = new Date(l);
+          if(isNaN(d)) return l;
+          return d.toLocaleString('en-US', { month: 'short', year: 'numeric' });
+        });
+
+        myChart.data.labels = (formatted && formatted.length && formatted.some(x=>x))?formatted:initialLabels;
+        myChart.data.datasets[0].data = (sys && sys.length)?sys:initialSystolic;
+        myChart.data.datasets[1].data = (dias && dias.length)?dias:initialDiastolic;
+        myChart.update();
+      }
+
+      function setActive(idx){
+        document.querySelectorAll('.user-data li').forEach(li=> {
+          li.classList.remove('active');
+          li.style.background = '';
+        });
+        const el = document.querySelector('.user-data li[data-index="'+idx+'"]'); 
+        if(el) {
+          el.classList.add('active');
+          el.style.background = '#D8FCF7';
+        }
+      }
+
+      function updatePatient(idx){
+        const patient = window.USER_DATA[idx]; if(!patient) return;
+        setActive(idx);
+        renderPatientInfo(patient);
+        renderVitals(patient);
+        renderDiagnostics(patient);
+        renderLabResults(patient);
+        updateChart(patient);
+      }
+
+      // attach listeners
+      document.addEventListener('DOMContentLoaded', ()=>{
+        document.querySelectorAll('.user-data li').forEach((li, i)=>{
+          li.setAttribute('data-index', i);
+          li.addEventListener('click', ()=> updatePatient(i));
+        });
+        // initial - match server-rendered index 3 if present
+        const initIndex = (window.USER_DATA && window.USER_DATA[3])?3:0;
+        setTimeout(()=> updatePatient(initIndex), 50);
+      });
+    </script>
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous"></script> 
+
+    <!-- Sidebar Control Script -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const patientsToggle = document.querySelector('.patients-toggle');
+        const infoToggle = document.querySelector('.info-toggle');
+        const overlay = document.querySelector('.sidebar-overlay');
+        const patientsData = document.getElementById('patients-data');
+        const userInfo = document.getElementById('user-info');
+        
+        // Function to close all sidebars
+        function closeAllSidebars() {
+          patientsData.classList.remove('active');
+          userInfo.classList.remove('active');
+          overlay.classList.remove('active');
+          document.body.style.overflow = '';
+        }
+        
+        // Toggle patients sidebar
+        patientsToggle.addEventListener('click', function() {
+          patientsData.classList.toggle('active');
+          userInfo.classList.remove('active');
+          overlay.classList.toggle('active');
+          document.body.style.overflow = patientsData.classList.contains('active') ? 'hidden' : '';
+        });
+        
+        // Toggle info sidebar
+        infoToggle.addEventListener('click', function() {
+          userInfo.classList.toggle('active');
+          patientsData.classList.remove('active');
+          overlay.classList.toggle('active');
+          document.body.style.overflow = userInfo.classList.contains('active') ? 'hidden' : '';
+        });
+        
+        // Close sidebars when clicking overlay
+        overlay.addEventListener('click', closeAllSidebars);
+        
+        // Close sidebars when selecting a patient (mobile only)
+        const patientItems = document.querySelectorAll('.user-data li');
+        patientItems.forEach(item => {
+          item.addEventListener('click', function() {
+            if (window.innerWidth <= 991) {
+              closeAllSidebars();
+            }
+          });
+        });
+        
+        // Handle resize
+        let resizeTimeout;
+        window.addEventListener('resize', function() {
+          clearTimeout(resizeTimeout);
+          resizeTimeout = setTimeout(function() {
+            if (window.innerWidth > 991) {
+              closeAllSidebars();
+              document.body.style.overflow = '';
+            }
+          }, 250);
+        });
+      });
+    </script>
+    </div>
 </body>
 </html>

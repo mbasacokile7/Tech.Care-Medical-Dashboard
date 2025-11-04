@@ -1,20 +1,30 @@
-body{
+body {
     background-color: #F6F7F8;
-    height: 1195px;
-    
-    
-    
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Container for entire dashboard */
+.dashboard-wrapper {
+    width: 1440px; /* Reduced from 1664px for better viewport fit */
+    margin: 0 auto;
+    padding: 0;
 }
 
 /* --------------------- NAVBAR --------------------- */
-.navbar{
-    display: flexbox;
+.navbar {
+    display: flex;
     background-color: #FFFFFF !important;
     align-items: center !important;
     border-radius: 70px;
-    margin: 20px 50px 0px 50px;
-    width: 1564px;
-
+    margin: 20px 0;
+    width: 100%;
+    padding: 0 20px;
+    box-sizing: border-box;
 }
 
 .nav-text{
@@ -84,22 +94,234 @@ body{
 
 }
 
-#dashboard-section{
-    margin: 50px 50px 50px 50px;
+#dashboard-section {
+    width: 100%;
+    margin: 20px 0;
+}
+
+.main-dashboard-container {
+    width: 100%;
+}
+
+.dashboard-row {
+    display: flex;
+    gap: 24px; /* Consistent spacing between sections */
+    margin: 0;
+    width: 100%;
+}
+
+/* Mobile Sidebar Toggles */
+.sidebar-toggle {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    background: #FFFFFF;
+    border: none;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+}
+
+.patients-toggle {
+    left: 16px;
+    top: 50%;
+}
+
+.info-toggle {
+    right: 16px;
+    top: 50%;
+}
+
+/* Sidebar Transitions */
+@keyframes slideInLeft {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+}
+
+/* Responsive Design */
+@media (max-width: 1440px) {
+    .dashboard-wrapper {
+        width: 95%;
+        min-width: 320px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .navbar {
+        border-radius: 35px;
+    }
+    
+    .nav-item {
+        margin: 0 5px;
+    }
+}
+
+/* Tablet and Mobile Styles */
+@media (max-width: 991px) {
+    /* Show toggle buttons */
+    .sidebar-toggle {
+        display: flex;
+    }
+
+    /* Hide sidebars by default */
+    #patients-data,
+    #user-info {
+        position: fixed;
+        top: 0;
+        height: 100vh !important;
+        width: 320px !important;
+        z-index: 999;
+        background: #FFFFFF;
+        transition: transform 0.3s ease-in-out;
+    }
+
+    #patients-data {
+        left: 0;
+        transform: translateX(-100%);
+    }
+
+    #user-info {
+        right: 0;
+        transform: translateX(100%);
+    }
+
+    /* Active states for sidebars */
+    #patients-data.active {
+        transform: translateX(0);
+    }
+
+    #user-info.active {
+        transform: translateX(0);
+    }
+
+    /* Overlay for when sidebar is open */
+    .sidebar-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0,0,0,0.5);
+        z-index: 998;
+    }
+
+    .sidebar-overlay.active {
+        display: block;
+    }
+
+    /* Adjust main content for mobile */
+    #patients-data-viz {
+        width: 100% !important;
+        margin: 0;
+    }
+
+    #patients-data-viz-container {
+        width: 100% !important;
+        margin: 0;
+        padding: 16px;
+    }
+
+    .dashboard-row {
+        gap: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Mobile Layout */
+    body {
+        height: auto;
+    }
+    
+    .navbar {
+        margin: 10px;
+        padding: 10px;
+        border-radius: 20px;
+    }
+    
+    .dashboard-row {
+        flex-direction: column;
+    }
+    
+    #patients-data {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 300px;
+        margin-bottom: 20px;
+    }
+    
+    #patients-data-viz {
+        width: 100% !important;
+    }
+    
+    /* Mobile Navigation */
+    .navbar ul.nav {
+        display: none;
+    }
+    
+    /* Show hamburger menu */
+    .mobile-menu-toggle {
+        display: block;
+    }
+    
+    /* Mobile-friendly vitals display */
+    .patients-vitals {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    
+    .vitals {
+        flex: 0 0 100%;
+        margin-bottom: 10px;
+    }
+    
+    /* Optimize chart for mobile */
+    #chart-container {
+        height: 300px !important;
+    }
+    
+    /* Make patient list scrollable on mobile */
+    .user-data {
+        max-height: 300px;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    /* Enhance touch targets */
+    .user-info {
+        padding: 15px 10px;
+    }
+    
+    .nav-link, .btn {
+        padding: 12px 15px;
+    }
 }
 
 /* ---------------- PATIENT-DATA-SECTION ----------------*/
 
-#patients-data{
-    width: 367px !important;
-    display: inline-block;
+#patients-data {
+    width: 320px !important; /* Adjusted from 367px */
+    flex-shrink: 0;
     height: 1054px !important;
-    /* UI Properties */
-    background: var(--unnamed-color-ffffff) 0% 0% no-repeat padding-box;
-    background: #FFFFFF 0% 0% no-repeat padding-box;
+    background: #FFFFFF;
     border-radius: 16px;
+    position: relative;
     opacity: 1;
     overflow-y: hidden;
+}
+
+#patients-data-viz {
+    flex: 1;
+    margin-right: 24px; /* Consistent spacing */
 }
 
 
@@ -213,49 +435,63 @@ body{
 /* ---------------- Blood Pressure Graph Section ---------------- */
 #Blood-Pressure-Viz{
     background:#F4F0FE;
-    width: 730px;
-    height: 298px;
+    width: 100%;
+    height: auto;
     border-radius: 12px;
-    margin: 20px 20px 20px 0px;
+    margin: 20px 0;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
 }
-#chart-container{
-    max-width:500px;
-    max-height: 280px;
-}
+
 .blood-pressure-heading{
     text-align: left !important;
     color: #072635;
     font-family: "Manrope";
     font-size: 18px;
     font-weight: bold;
-    margin: 16px 0 0 0;
+    margin: 0 0 16px 0;
+    width: 100%;
 }
+
 .blood-pressure-duration{
     font-family: "Manrope";
     font-size: 14px;
     font-weight: 200;
-    margin-left: 188.35px
+    margin-left: 20px;
 }
+
 .expand-svg{
     margin-left:16px !important;
 }
 
+.blood-pressure-content {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+}
+
+#chart-container{
+    flex: 1;
+    min-width: 0; /* Prevents flex item from overflowing */
+    height: 280px;
+}
+
 canvas{
-    height:280 !important;
-    width:500px !important
+    width: 100% !important;
+    height: 100% !important;
 }
 
 #blood-pressure-legend{
-    position: absolute;
-    top: 231px !important;
-    left: 939px !important;
     width: 208px;
-    height: 201px;
-    margin: 16px 16px 120px 0px !important;
+    flex-shrink: 0;
+    padding: 16px;
+    
+    border-radius: 8px;
 }
 .legend-line{
     margin: 16px 0 16px 0 !important;
-    width: 208px;
+    width: 200px;
     height: 1px;
     background: #CBC8D4
 }
